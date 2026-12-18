@@ -73,12 +73,12 @@ object FitnessCatalog {
             baseMet = 8.5,
             meterGain = 0.45f,
             howToSteps = listOf(
-                "Step onto the side rails first, attach safety clip, and begin at a brisk walk (3–4 km/h).",
-                "Look straight ahead—not down at the console—keeping shoulders relaxed and chest tall.",
-                "Land lightly midfoot underneath your center of gravity with quick, controlled steps.",
-                "Keep elbows bent at 90 degrees, swinging arms straight forward and back."
+                "Step onto the side rails first, clip the safety stop, and start at 3–4 km/h.",
+                "Keep eyes forward, chest lifted, and shoulders relaxed.",
+                "Land lightly midfoot under your hips with short, rhythmic strides.",
+                "Swing arms bent at 90 degrees straight front-to-back."
             ),
-            proTip = "Set a 1.0% incline to match outdoor running mechanics and reduce knee joint stress."
+            proTip = "Add a 1.0% incline to match outdoor wind drag and reduce knee strain."
         ),
         ExerciseItem(
             id = "bike",
@@ -89,11 +89,11 @@ object FitnessCatalog {
             baseMet = 7.2,
             meterGain = 0.40f,
             howToSteps = listOf(
-                "Set saddle height level with your hip bone when standing beside the frame.",
-                "At the bottom of the pedal stroke, your knee should keep a slight 25° bend.",
-                "Brace your core, rest hands lightly on the bars, and pedal smoothly through the full circle."
+                "Adjust seat height to hip-bone level before mounting.",
+                "Keep a slight 25° knee bend at the bottom of the stroke.",
+                "Brace your core and pedal smoothly through full circles."
             ),
-            proTip = "Dial up resistance before spinning faster so you stay planted in the saddle."
+            proTip = "Raise resistance before increasing cadence so you stay planted."
         ),
         ExerciseItem(
             id = "rower",
@@ -104,11 +104,11 @@ object FitnessCatalog {
             baseMet = 8.0,
             meterGain = 0.45f,
             howToSteps = listOf(
-                "Tighten foot straps across the ball of each foot.",
-                "Drive order: Push hard with legs (60%), lean torso back slightly (20%), pull handle to lower ribs (20%).",
-                "Return order: Extend arms forward first, hinge torso forward, then slide knees in."
+                "Strap feet securely across the widest part of each foot.",
+                "Drive: legs push first (60%), lean back slightly (20%), pull bar to lower ribs (20%).",
+                "Return: arms extend, hinge forward, then bend knees."
             ),
-            proTip = "Keep damper around 4–5 for clean stroke power rather than setting it to 10."
+            proTip = "Keep damper around 4–5 for smooth resistance."
         ),
         ExerciseItem(
             id = "stair_climber",
@@ -119,11 +119,11 @@ object FitnessCatalog {
             baseMet = 9.0,
             meterGain = 0.50f,
             howToSteps = listOf(
-                "Place your whole foot flat on each step rather than balancing on tiptoes.",
-                "Keep upright posture; touch side rails lightly for balance instead of leaning on them.",
-                "Push through your heels on every step to maximize glute recruitment."
+                "Plant your whole foot flat on each step.",
+                "Stay upright and use handrails only for light balance.",
+                "Drive through heels to recruit glutes and quads."
             ),
-            proTip = "Alternate 2 mins steady climb with 1 min fast climb to fill your Cardio meter fast."
+            proTip = "Mix 2 min steady climbs with 1 min faster tempo."
         ),
         ExerciseItem(
             id = "elliptical",
@@ -134,11 +134,11 @@ object FitnessCatalog {
             baseMet = 6.5,
             meterGain = 0.35f,
             howToSteps = listOf(
-                "Keep heels flat on the footplates throughout the stride.",
-                "Actively push and pull the moving handles to work upper and lower body together.",
-                "Maintain an upright spine and steady breathing cadence."
+                "Keep heels flat on the footplates.",
+                "Push and pull the moving handles evenly with your stride.",
+                "Maintain tall posture and steady breathing."
             ),
-            proTip = "Reverse pedal direction for 2-minute blocks to fire up hamstrings."
+            proTip = "Reverse pedal blocks target hamstrings and calves."
         ),
         ExerciseItem(
             id = "bicep_curls",
@@ -149,12 +149,11 @@ object FitnessCatalog {
             baseMet = 4.5,
             meterGain = 0.35f,
             howToSteps = listOf(
-                "Stand tall with feet shoulder-width apart and palms facing forward.",
-                "Lock elbows tight against your ribs—only your forearms should hinge upward.",
-                "Curl dumbbells to shoulder height, squeeze biceps hard for 1 second at the top.",
-                "Lower slowly over 2–3 seconds to full extension without swinging your back."
+                "Stand tall with palms facing forward and elbows pinned to ribs.",
+                "Curl dumbbells toward shoulders without moving your upper arms.",
+                "Squeeze biceps at the top and lower slowly over 2–3 seconds."
             ),
-            proTip = "If your torso rocks backward to lift the weight, drop down 2 kg for stricter form."
+            proTip = "Drop 2 kg if your torso swings to get the weight up."
         ),
         ExerciseItem(
             id = "bench_press",
@@ -165,12 +164,11 @@ object FitnessCatalog {
             baseMet = 5.5,
             meterGain = 0.45f,
             howToSteps = listOf(
-                "Lie flat on the bench with eyes directly beneath the bar and feet planted solidly.",
-                "Retract shoulder blades together and down into the pad for a stable upper-back arch.",
-                "Lower bar under control to mid-chest with elbows tucked at roughly 45°.",
-                "Drive the bar straight up until elbows reach full lockout."
+                "Plant feet flat, retract shoulder blades, and grip slightly wider than shoulders.",
+                "Lower bar under control to mid-chest with elbows around 45°.",
+                "Press back up to lockout with stacked wrists."
             ),
-            proTip = "Keep wrists stacked directly over forearms instead of letting them bend back."
+            proTip = "Tucking elbows slightly protects shoulder capsules."
         ),
         ExerciseItem(
             id = "chest_press_machine",
@@ -181,11 +179,11 @@ object FitnessCatalog {
             baseMet = 4.8,
             meterGain = 0.38f,
             howToSteps = listOf(
-                "Adjust seat height so handles line up with mid-chest.",
-                "Keep head and upper back firmly pressed against the pad.",
-                "Press handles forward smoothly and control the return without letting weights slam."
+                "Align handles with mid-chest and keep head/back against the pad.",
+                "Press forward smoothly without locking out harshly.",
+                "Return under control before the stack clanks."
             ),
-            proTip = "Hold peak contraction for 1 full second on every rep."
+            proTip = "Pause 1 second at peak contraction."
         ),
         ExerciseItem(
             id = "lat_pulldown",
@@ -196,12 +194,11 @@ object FitnessCatalog {
             baseMet = 5.0,
             meterGain = 0.40f,
             howToSteps = listOf(
-                "Secure thighs tightly under the knee pad and grip slightly wider than shoulder-width.",
-                "Lift chest and lean back roughly 10–15 degrees.",
-                "Pull elbows down toward your pockets until the bar reaches your upper collarbone.",
-                "Extend arms back up under control for a full lat stretch."
+                "Lock thighs under knee pads and lean back 10–15°.",
+                "Pull elbows down toward pockets to upper collarbone.",
+                "Extend arms back up for a controlled stretch."
             ),
-            proTip = "Focus on driving elbows down rather than pulling with your hands."
+            proTip = "Think of hands as hooks and drive with elbows."
         ),
         ExerciseItem(
             id = "cable_tricep_pushdown",
@@ -212,11 +209,11 @@ object FitnessCatalog {
             baseMet = 4.2,
             meterGain = 0.32f,
             howToSteps = listOf(
-                "Pin elbows tight against your sides and brace your core.",
-                "Press the rope or bar down until arms are completely straight.",
-                "Flare the rope ends apart at the bottom for maximum tricep squeeze."
+                "Pin elbows tight against sides and brace core.",
+                "Extend forearms down until straight, flaring rope ends.",
+                "Return slowly without letting elbows drift forward."
             ),
-            proTip = "Keep upper arms frozen—zero shoulder swinging."
+            proTip = "Keep upper arms frozen throughout the set."
         ),
         ExerciseItem(
             id = "leg_press",
@@ -227,12 +224,11 @@ object FitnessCatalog {
             baseMet = 6.0,
             meterGain = 0.45f,
             howToSteps = listOf(
-                "Set feet shoulder-width apart in the center of the footplate.",
-                "Unlatch safety catches and lower sled until knees hit a 90° bend.",
-                "Keep hips and lower back glued to the pad—never let your tailbone curl up.",
-                "Drive through mid-foot and heel without violently snapping knees at lockout."
+                "Place feet mid-plate at shoulder width and keep lower back glued to pad.",
+                "Lower sled until knees reach ~90° without tailbone lift.",
+                "Press through mid-foot and heel."
             ),
-            proTip = "Higher foot placement shifts emphasis to glutes/hamstrings; lower targets quads."
+            proTip = "Higher foot placement hits glutes/hamstrings more."
         ),
         ExerciseItem(
             id = "squats",
@@ -243,12 +239,11 @@ object FitnessCatalog {
             baseMet = 6.5,
             meterGain = 0.50f,
             howToSteps = listOf(
-                "Rest barbell across upper traps (never on the neck) and brace your core tight.",
-                "Stand shoulder-width apart with toes turned out 15–30°.",
-                "Break at hips and knees together, keeping chest proud and knees tracking over toes.",
-                "Descend to at least parallel, then drive forcefully back up."
+                "Rest bar across upper traps, brace core, and set toes slightly out.",
+                "Sit hips and knees back together with knees tracking toes.",
+                "Descend to at least parallel, then drive up."
             ),
-            proTip = "Inhale deep into your diaphragm before descending and exhale through the top."
+            proTip = "Breathe deep before each rep to keep torso rigid."
         ),
         ExerciseItem(
             id = "shoulder_press",
@@ -259,11 +254,11 @@ object FitnessCatalog {
             baseMet = 5.0,
             meterGain = 0.38f,
             howToSteps = listOf(
-                "Sit upright with back supported, holding dumbbells at ear height.",
-                "Angle elbows slightly forward (~30°) to protect shoulder joints.",
-                "Press overhead until arms lock out smoothly without clanking weights."
+                "Hold dumbbells at ear level with elbows slightly forward.",
+                "Press overhead smoothly without arching lower back.",
+                "Lower back to ear level under control."
             ),
-            proTip = "Keep ribs tucked down so your lower back stays neutral."
+            proTip = "Keep ribs tucked down during the press."
         ),
         ExerciseItem(
             id = "pushups",
@@ -274,11 +269,11 @@ object FitnessCatalog {
             baseMet = 4.5,
             meterGain = 0.32f,
             howToSteps = listOf(
-                "Place hands just outside shoulder-width in a rigid straight-line plank.",
-                "Lower chest close to the floor with elbows tucked at ~45°.",
-                "Push floor away while keeping glutes and abs braced."
+                "Keep a straight plank from head to heels with hands outside shoulders.",
+                "Lower chest close to floor with elbows at ~45°.",
+                "Push up while keeping glutes and abs braced."
             ),
-            proTip = "Keep neck neutral by looking a few inches ahead of your hands."
+            proTip = "Look slightly ahead of your hands for neutral neck alignment."
         )
     )
 

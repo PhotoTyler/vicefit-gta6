@@ -5,31 +5,35 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val GtaPhoneBg = Color(0xFF0C0E14)
-val GtaCardBg = Color(0xFF161A24)
-val GtaCardElevated = Color(0xFF1E2433)
-val GtaCardBorder = Color(0xFF2B3347)
+// Exact GTA 6 Fitness App Matte Charcoal / Slate Palette from screenshot
+val GtaAppBg = Color(0xFF141619)
+val GtaRowCardBg = Color(0xFF1D2025)
+val GtaSubCardBg = Color(0xFF181B20)
+val GtaCardBorder = Color(0xFF2D3139)
+val GtaRingTrack = Color(0xFF323640)
 
-val GtaStrengthPink = Color(0xFFFF3B8D)
-val GtaCardioGreen = Color(0xFF27F29C)
-val GtaFocusPurple = Color(0xFFA855F7)
-val GtaNutritionGold = Color(0xFFFFB020)
+// Exact GTA 6 Attribute Accents:
+// Strength = Soft Pink/Coral Heart, Cardio = Mint/Teal Bolt, Focus = Lavender/Purple Ring, Healthy = Mint Green
+val GtaStrengthPink = Color(0xFFE86A92)
+val GtaCardioMint = Color(0xFF56D4A0)
+val GtaFocusLavender = Color(0xFF8B7AE8)
+val GtaHealthyGreen = Color(0xFF63D99B)
+val GtaGoldAccent = Color(0xFFE5B55C)
 
-val GtaTextPrimary = Color(0xFFF5F7FA)
-val GtaTextSecondary = Color(0xFF98A2B8)
-val GtaMeterTrack = Color(0xFF262D3D)
+val GtaTextPrimary = Color(0xFFF0F2F5)
+val GtaTextSecondary = Color(0xFF8E95A2)
 
 private val GtaDarkScheme = darkColorScheme(
     primary = GtaStrengthPink,
     onPrimary = Color.White,
-    secondary = GtaCardioGreen,
-    onSecondary = GtaPhoneBg,
-    tertiary = GtaFocusPurple,
-    background = GtaPhoneBg,
+    secondary = GtaCardioMint,
+    onSecondary = GtaAppBg,
+    tertiary = GtaFocusLavender,
+    background = GtaAppBg,
     onBackground = GtaTextPrimary,
-    surface = GtaCardBg,
+    surface = GtaRowCardBg,
     onSurface = GtaTextPrimary,
-    surfaceVariant = GtaCardElevated,
+    surfaceVariant = GtaSubCardBg,
     onSurfaceVariant = GtaTextSecondary
 )
 

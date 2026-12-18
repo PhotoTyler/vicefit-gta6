@@ -46,15 +46,15 @@ data class UserProfile(
     val weightKg: Double = 78.0,
     val heightCm: Int = 178,
     val age: Int = 25,
-    val selectedGymPreset: String = "PureGym",
+    val selectedGymPreset: String = "",
     val availableEquipment: Set<String> = emptySet(),
     val routineEnabled: Boolean = true,
     val strengthLevel: Int = 1,
-    val strengthMeter: Float = 0.35f,
+    val strengthMeter: Float = 0.25f,
     val cardioLevel: Int = 1,
     val cardioMeter: Float = 0.30f,
     val focusLevel: Int = 1,
-    val focusMeter: Float = 0.50f
+    val focusMeter: Float = 0.40f
 )
 
 data class RoutineDay(

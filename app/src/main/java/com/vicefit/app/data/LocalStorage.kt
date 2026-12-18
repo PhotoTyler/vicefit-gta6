@@ -25,7 +25,8 @@ class LocalStorage(context: Context) {
 
     private fun defaultProfile(): UserProfile {
         return UserProfile(
-            availableEquipment = FitnessCatalog.gymPresets["PureGym"] ?: FitnessCatalog.allEquipment.toSet()
+            selectedGymPreset = "",
+            availableEquipment = emptySet()
         )
     }
 
