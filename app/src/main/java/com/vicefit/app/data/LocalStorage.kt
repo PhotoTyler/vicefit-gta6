@@ -3,6 +3,7 @@ package com.vicefit.app.data
 import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.vicefit.app.model.NutritionLog
 import com.vicefit.app.model.UserProfile
 import com.vicefit.app.model.WorkoutLog
 
@@ -14,7 +15,18 @@ class LocalStorage(context: Context) {
         val json = prefs.getString("user_profile", null)
         return if (json != null) {
             try {
-                gson.fromJson(json, UserProfile::class.java)
+                val parsed = gson.fromJson(json, UserProfile::class.java)
+                // Guard against legacy JSON missing newer fields
+                parsed.copy(
+                    name = parsed.name.ifBlank { "Player" },
+                    selectedGymPreset = parsed.selectedGymPreset ?: "",
+                    availableEquipment = parsed.availableEquipment ?: emptySet(),
+                    strengthLevel = parsed.strengthLevel.coerceIn(1, 4),
+                    cardioLevel = parsed.cardioLevel.coerceIn(1, 4),
+                    focusLevel = parsed.focusLevel.coerceIn(1, 4),
+                    dailyCalorieTarget = if (parsed.dailyCalorieTarget <= 0) 2200 else parsed.dailyCalorieTarget,
+                    lastWorkoutDateIso = parsed.lastWorkoutDateIso ?: ""
+                )
             } catch (_: Exception) {
                 defaultProfile()
             }
@@ -46,5 +58,19 @@ class LocalStorage(context: Context) {
 
     fun saveLogs(logs: List<WorkoutLog>) {
         prefs.edit().putString("workout_logs", gson.toJson(logs)).apply()
+    }
+
+    fun loadNutritionLogs(): List<NutritionLog> {
+        val json = prefs.getString("nutrition_logs", null) ?: return emptyList()
+        return try {
+            val type = object : TypeToken<List<NutritionLog>>() {}.type
+            gson.fromJson(json, type) ?: emptyList()
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    fun saveNutritionLogs(logs: List<NutritionLog>) {
+        prefs.edit().putString("nutrition_logs", gson.toJson(logs)).apply()
     }
 }
