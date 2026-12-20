@@ -16,15 +16,18 @@ class LocalStorage(context: Context) {
         return if (json != null) {
             try {
                 val parsed = gson.fromJson(json, UserProfile::class.java)
-                // Guard against legacy JSON missing newer fields
+                val hasEnteredStats = parsed.name.isNotBlank() &&
+                    parsed.weightKg >= 30.0 &&
+                    parsed.heightCm >= 120 &&
+                    parsed.age >= 13
                 parsed.copy(
-                    name = parsed.name.ifBlank { "Player" },
+                    onboardingComplete = parsed.onboardingComplete && hasEnteredStats,
+                    name = parsed.name ?: "",
                     selectedGymPreset = parsed.selectedGymPreset ?: "",
                     availableEquipment = parsed.availableEquipment ?: emptySet(),
                     strengthLevel = parsed.strengthLevel.coerceIn(1, 4),
                     cardioLevel = parsed.cardioLevel.coerceIn(1, 4),
                     focusLevel = parsed.focusLevel.coerceIn(1, 4),
-                    dailyCalorieTarget = if (parsed.dailyCalorieTarget <= 0) 2200 else parsed.dailyCalorieTarget,
                     lastWorkoutDateIso = parsed.lastWorkoutDateIso ?: ""
                 )
             } catch (_: Exception) {
@@ -37,8 +40,19 @@ class LocalStorage(context: Context) {
 
     private fun defaultProfile(): UserProfile {
         return UserProfile(
+            onboardingComplete = false,
+            name = "",
+            weightKg = 0.0,
+            heightCm = 0,
+            age = 0,
+            dailyCalorieTarget = 0,
             selectedGymPreset = "",
-            availableEquipment = emptySet()
+            availableEquipment = emptySet(),
+            strengthMeter = 0f,
+            cardioMeter = 0f,
+            focusMeter = 0f,
+            strengthWindowProgress = 0f,
+            cardioWindowProgress = 0f
         )
     }
 

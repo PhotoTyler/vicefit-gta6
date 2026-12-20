@@ -49,8 +49,9 @@ fun AnimatedRadialStatRing(
     isPulsing: Boolean = false,
     modifier: Modifier = Modifier
 ) {
+    val clampedTarget = progress.coerceIn(0f, 1.0f)
     val animatedProgress by animateFloatAsState(
-        targetValue = progress.coerceIn(0.04f, 1.0f),
+        targetValue = clampedTarget,
         animationSpec = tween(durationMillis = 850, easing = FastOutSlowInEasing),
         label = "ring_sweep"
     )
@@ -75,15 +76,6 @@ fun AnimatedRadialStatRing(
             val radius = (this.size.minDimension - strokePx) / 2f
             val center = Offset(this.size.width / 2f, this.size.height / 2f)
 
-            // Soft outer neon halo
-            drawArc(
-                color = accentColor.copy(alpha = haloAlpha),
-                startAngle = -90f,
-                sweepAngle = 360f * animatedProgress,
-                useCenter = false,
-                style = Stroke(width = strokePx * 2.3f, cap = StrokeCap.Round)
-            )
-
             // Dark matte track
             drawArc(
                 color = GtaRingTrack,
@@ -93,26 +85,37 @@ fun AnimatedRadialStatRing(
                 style = Stroke(width = strokePx, cap = StrokeCap.Round)
             )
 
-            // Crisp active arc
-            drawArc(
-                color = accentColor,
-                startAngle = -90f,
-                sweepAngle = 360f * animatedProgress,
-                useCenter = false,
-                style = Stroke(width = strokePx, cap = StrokeCap.Round)
-            )
+            if (animatedProgress > 0.005f) {
+                // Soft outer neon halo
+                drawArc(
+                    color = accentColor.copy(alpha = haloAlpha),
+                    startAngle = -90f,
+                    sweepAngle = 360f * animatedProgress,
+                    useCenter = false,
+                    style = Stroke(width = strokePx * 2.3f, cap = StrokeCap.Round)
+                )
 
-            // Bright leading-edge glow dot
-            val endAngleRad = (-90.0 + 360.0 * animatedProgress) * (PI / 180.0)
-            val tip = Offset(
-                center.x + (cos(endAngleRad) * radius).toFloat(),
-                center.y + (sin(endAngleRad) * radius).toFloat()
-            )
-            drawCircle(
-                color = Color.White.copy(alpha = 0.85f),
-                radius = strokePx * 0.42f,
-                center = tip
-            )
+                // Crisp active arc
+                drawArc(
+                    color = accentColor,
+                    startAngle = -90f,
+                    sweepAngle = 360f * animatedProgress,
+                    useCenter = false,
+                    style = Stroke(width = strokePx, cap = StrokeCap.Round)
+                )
+
+                // Bright leading-edge glow dot
+                val endAngleRad = (-90.0 + 360.0 * animatedProgress) * (PI / 180.0)
+                val tip = Offset(
+                    center.x + (cos(endAngleRad) * radius).toFloat(),
+                    center.y + (sin(endAngleRad) * radius).toFloat()
+                )
+                drawCircle(
+                    color = Color.White.copy(alpha = 0.85f),
+                    radius = strokePx * 0.42f,
+                    center = tip
+                )
+            }
         }
 
         Icon(
@@ -138,7 +141,7 @@ fun AnimatedWorkoutWindowBar(
     modifier: Modifier = Modifier
 ) {
     val animatedFill by animateFloatAsState(
-        targetValue = progress.coerceIn(0.05f, 1.0f),
+        targetValue = progress.coerceIn(0f, 1.0f),
         animationSpec = tween(durationMillis = 750, easing = FastOutSlowInEasing),
         label = "window_fill"
     )
@@ -196,36 +199,38 @@ fun AnimatedWorkoutWindowBar(
                     .clip(RoundedCornerShape(4.dp))
                     .background(GtaRingTrack)
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(animatedFill)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                colors = listOf(accentColor.copy(alpha = 0.78f), accentColor)
+                if (animatedFill > 0.005f) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(animatedFill)
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(
+                                Brush.horizontalGradient(
+                                    colors = listOf(accentColor.copy(alpha = 0.78f), accentColor)
+                                )
+                            )
+                    )
+
+                    // Moving subtle sheen highlight across the filled segment
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxWidth(animatedFill)
+                            .fillMaxHeight()
+                    ) {
+                        val cx = size.width * shimmerX
+                        drawRect(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    Color.White.copy(alpha = 0.35f),
+                                    Color.Transparent
+                                ),
+                                startX = cx - 36f,
+                                endX = cx + 36f
                             )
                         )
-                )
-
-                // Moving subtle sheen highlight across the filled segment
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth(animatedFill)
-                        .fillMaxHeight()
-                ) {
-                    val cx = size.width * shimmerX
-                    drawRect(
-                        brush = Brush.horizontalGradient(
-                            colors = listOf(
-                                Color.Transparent,
-                                Color.White.copy(alpha = 0.35f),
-                                Color.Transparent
-                            ),
-                            startX = cx - 36f,
-                            endX = cx + 36f
-                        )
-                    )
+                    }
                 }
 
                 // Authentic GTA 6 white threshold marker at 75%

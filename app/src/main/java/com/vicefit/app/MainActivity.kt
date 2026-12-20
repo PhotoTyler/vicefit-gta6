@@ -215,8 +215,8 @@ fun ViceFitApp() {
                 isFatigued = false,
                 strengthRecoveryUntilMs = 0L,
                 cardioRecoveryUntilMs = 0L,
-                strengthWindowProgress = 0.28f,
-                cardioWindowProgress = 0.24f
+                strengthWindowProgress = 0f,
+                cardioWindowProgress = 0f
             )
         )
         showHud(
@@ -332,6 +332,21 @@ fun ViceFitApp() {
             badge = if (leveled) "LVL $lvl" else "+${(gain * 100).roundToInt()}%",
             kind = if (leveled) HudNotificationKind.LEVEL_UP else HudNotificationKind.FOCUS
         )
+    }
+
+    if (!profile.onboardingComplete) {
+        OnboardingScreen(
+            onCompleteSetup = { newProfile ->
+                updateProfile(newProfile)
+                showHud(
+                    title = "Welcome, ${newProfile.name}",
+                    subtitle = "Profile ready • Workout windows open!",
+                    badge = "LVL 1",
+                    kind = HudNotificationKind.CARDIO
+                )
+            }
+        )
+        return
     }
 
     val todayStr = LocalDate.now().toString()
