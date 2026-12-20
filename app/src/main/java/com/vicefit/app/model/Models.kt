@@ -30,7 +30,7 @@ data class ExerciseItem(
     val primaryMuscles: List<String>,
     val requiredEquipment: String,
     @DrawableRes val photoRes: Int,
-    val formFrames: List<Int> = emptyList(),
+    @DrawableRes val formSpriteSheetRes: Int? = null,
     val phaseLabels: List<String> = listOf("START", "DRIVE", "PEAK", "RETURN"),
     val baseMet: Double,
     val meterGain: Float,

@@ -1,14 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Deep obsidian-slate studio radial backdrop -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="48"
+                android:gradientRadius="78"
+                android:type="radial">
+                <item android:color="#1E1B2E" android:offset="0.0" />
+                <item android:color="#12151E" android:offset="0.55" />
+                <item android:color="#080A0F" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Atmospheric Vice coral-pink ambient glow (top-left) -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="26"
+                android:centerY="24"
+                android:gradientRadius="62"
+                android:type="radial">
+                <item android:color="#48FF3B8D" android:offset="0.0" />
+                <item android:color="#18E86A92" android:offset="0.5" />
+                <item android:color="#00E86A92" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Atmospheric Vice electric-mint ambient glow (bottom-right) -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="84"
+                android:centerY="84"
+                android:gradientRadius="60"
+                android:type="radial">
+                <item android:color="#4227F29C" android:offset="0.0" />
+                <item android:color="#1456D4A0" android:offset="0.5" />
+                <item android:color="#0056D4A0" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Machined circular dark bezel dial base -->
+    <path android:pathData="M54,14 A40,40 0 1,1 53.99,14 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="82"
+                android:endY="88"
+                android:startX="26"
+                android:startY="18"
+                android:type="linear">
+                <item android:color="#232836" android:offset="0.0" />
+                <item android:color="#141822" android:offset="0.5" />
+                <item android:color="#0D1017" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle upper-rim glass specular edge -->
     <path
-        android:fillColor="#0E1117"
-        android:pathData="M0,0h108v108h-108z" />
+        android:pathData="M24,36 A36,36 0 0,1 84,36"
+        android:strokeAlpha="0.18"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.0" />
+
+    <!-- Fine chronograph telemetry tick marks around outer dial -->
     <path
-        android:strokeColor="#FF3B8D"
-        android:strokeWidth="2.2"
-        android:pathData="M18,10 H90 A8,8 0 0,1 98,18 V90 A8,8 0 0,1 90,98 H18 A8,8 0 0,1 10,90 V18 A8,8 0 0,1 18,10 Z" />
+        android:pathData="M54,16 L54,19 M54,89 L54,92 M16,54 L19,54 M89,54 L92,54 M27.1,27.1 L29.2,29.2 M78.8,78.8 L80.9,80.9 M80.9,27.1 L78.8,29.2 M29.2,78.8 L27.1,80.9"
+        android:strokeAlpha="0.22"
+        android:strokeColor="#A7B2C7"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.2" />
 </vector>

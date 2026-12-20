@@ -30,9 +30,13 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vicefit.app.model.ExerciseItem
@@ -186,13 +190,13 @@ fun ExercisePhotoHero(
 
 /**
  * Photorealistic Live Human Exercise Demonstration Player:
- * - Plays smooth crossfaded 4-frame photorealistic human studio sequences (0 -> 1 -> 2 -> 3 -> 0)
- *   for all strength exercises + treadmill + heavy punching bag.
- * - For cardio machines without multi-frame photo strips yet, renders a sculpted, shaded anatomical
- *   human athlete (tank top, shorts, realistic limbs & skin tones — zero stick figures) over the
- *   real machine photo backdrop.
- * - Includes interactive 4-step phase scrubber (tap any phase to inspect exact posture),
- *   0.5x / 1.0x / 1.5x speed control, and Play/Pause toggle.
+ * - Plays 16-frame optical-flow motion-interpolated 4x4 WebP sprite sheets directly on a
+ *   60fps Canvas with smooth inter-frame blending and natural gym rep tempo (6.4s/rep for
+ *   strength with subtle peak/start dwell, 3.8s for rhythmic cardio).
+ * - For cardio machines without photo sheets yet, renders a sculpted shaded human athlete
+ *   at relaxed, realistic cadence over the real gym machine photo backdrop.
+ * - Includes tappable 4-step phase scrubber, 0.5x / 0.75x / 1.0x / 1.25x speed selector,
+ *   and Play/Pause toggle.
  */
 @Composable
 fun ExerciseFormAnimation(
@@ -209,15 +213,20 @@ fun ExerciseFormAnimation(
     var speedMultiplier by remember(exercise.id) { mutableFloatStateOf(1.0f) }
     var manualPhaseIndex by remember(exercise.id) { mutableStateOf<Int?>(null) }
 
-    val hasHumanFrames = exercise.formFrames.size >= 4
-
-    val baseCycleMs = when {
-        exercise.id in setOf("treadmill", "punching_bag") -> 1800
-        hasHumanFrames -> 3200
-        exercise.id == "rower" -> 2100
-        else -> 1350
+    val sheetRes = exercise.formSpriteSheetRes
+    val resources = LocalContext.current.resources
+    val sheetBitmap = remember(sheetRes) {
+        sheetRes?.let { ImageBitmap.imageResource(resources, it) }
     }
-    val cycleDuration = (baseCycleMs / speedMultiplier).roundToInt().coerceAtLeast(650)
+
+    // Natural, readable gym rep cadence (much slower and smoother!)
+    val baseCycleMs = when {
+        exercise.id in setOf("treadmill", "punching_bag") -> 3800
+        sheetBitmap != null -> 6400
+        exercise.id == "rower" -> 3600
+        else -> 2800
+    }
+    val cycleDuration = (baseCycleMs / speedMultiplier).roundToInt().coerceAtLeast(1200)
 
     val infiniteTransition = rememberInfiniteTransition(label = "human_form_loop")
     val animProgress by infiniteTransition.animateFloat(
@@ -231,7 +240,7 @@ fun ExerciseFormAnimation(
     )
 
     var frozenProgress by remember(exercise.id) { mutableFloatStateOf(0f) }
-    val progress = when {
+    val rawProgress = when {
         manualPhaseIndex != null -> (manualPhaseIndex!! / 4f)
         isPlaying -> {
             frozenProgress = animProgress
@@ -240,23 +249,22 @@ fun ExerciseFormAnimation(
         else -> frozenProgress
     }
 
+    // Natural biomechanical tempo shaping: slight dwell at Start (0.0) & Peak (0.5) on strength lifts
+    val shapedProgress = if (manualPhaseIndex == null && exercise.category == WorkoutCategory.MUSCLE) {
+        (rawProgress - 0.028f * sin(4.0 * PI * rawProgress).toFloat()).let {
+            ((it % 1f) + 1f) % 1f
+        }
+    } else {
+        rawProgress
+    }
+
     val labels = if (exercise.phaseLabels.size == 4) {
         exercise.phaseLabels
     } else {
         listOf("START", "DRIVE", "PEAK", "RETURN")
     }
 
-    val exactFramePos = (progress * 4f) % 4f
-    val currentFrameIdx = exactFramePos.toInt().coerceIn(0, 3)
-    val nextFrameIdx = (currentFrameIdx + 1) % 4
-    val rawBlend = exactFramePos - currentFrameIdx
-    // Smooth S-curve crossfade so each human pose holds briefly then glides seamlessly into the next
-    val smoothBlend = if (manualPhaseIndex != null) {
-        0f
-    } else {
-        val t = ((rawBlend - 0.18f) / 0.82f).coerceIn(0f, 1f)
-        t * t * (3f - 2f * t)
-    }
+    val currentPhaseIdx = ((shapedProgress * 4f).toInt()).coerceIn(0, 3)
 
     Column(
         modifier = modifier
@@ -266,7 +274,7 @@ fun ExerciseFormAnimation(
             .border(1.dp, GtaCardBorder, RoundedCornerShape(16.dp))
             .padding(14.dp)
     ) {
-        // Header Row with live cue, speed pill, and play/pause
+        // Header Row with live cue, speed toggle, and play/pause
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -284,7 +292,7 @@ fun ExerciseFormAnimation(
                             .background(if (isPlaying && manualPhaseIndex == null) accent else GtaTextMuted)
                     )
                     Text(
-                        text = if (hasHumanFrames) "LIVE HUMAN FORM DEMO" else "ATHLETE FORM SIMULATOR",
+                        text = if (sheetBitmap != null) "LIVE HUMAN FORM DEMO" else "ATHLETE FORM SIMULATOR",
                         color = accent,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Black,
@@ -293,7 +301,7 @@ fun ExerciseFormAnimation(
                 }
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "PHASE ${currentFrameIdx + 1}/4 • ${labels[currentFrameIdx]}",
+                    text = "PHASE ${currentPhaseIdx + 1}/4 • ${labels[currentPhaseIdx]}",
                     color = GtaTextPrimary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
@@ -310,8 +318,9 @@ fun ExerciseFormAnimation(
                     border = BorderStroke(1.dp, GtaCardBorder),
                     modifier = Modifier.clickable {
                         speedMultiplier = when (speedMultiplier) {
-                            0.5f -> 1.0f
-                            1.0f -> 1.5f
+                            0.5f -> 0.75f
+                            0.75f -> 1.0f
+                            1.0f -> 1.25f
                             else -> 0.5f
                         }
                     }
@@ -353,7 +362,7 @@ fun ExerciseFormAnimation(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Widescreen 16:9 Real Human Motion Stage
+        // Widescreen 16:9 Smooth 16-Frame Human Motion Stage
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -362,26 +371,47 @@ fun ExerciseFormAnimation(
                 .background(GtaSubCardBg)
                 .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(12.dp))
         ) {
-            if (hasHumanFrames) {
-                // Base frame (full opacity) + incoming next frame smoothly crossfading on top
-                Image(
-                    painter = painterResource(id = exercise.formFrames[currentFrameIdx]),
-                    contentDescription = "${exercise.name} ${labels[currentFrameIdx]}",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-                if (smoothBlend > 0.01f) {
-                    Image(
-                        painter = painterResource(id = exercise.formFrames[nextFrameIdx]),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .alpha(smoothBlend)
+            if (sheetBitmap != null) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val cols = 4
+                    val rows = 4
+                    val totalFrames = cols * rows
+                    val cellW = sheetBitmap.width / cols
+                    val cellH = sheetBitmap.height / rows
+                    val dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt())
+
+                    val exactPos = (shapedProgress * totalFrames) % totalFrames
+                    val idxA = exactPos.toInt().coerceIn(0, totalFrames - 1)
+                    val idxB = (idxA + 1) % totalFrames
+                    val frac = if (manualPhaseIndex != null) 0f else (exactPos - idxA).coerceIn(0f, 1f)
+
+                    val srcA = IntOffset((idxA % cols) * cellW, (idxA / cols) * cellH)
+                    val srcB = IntOffset((idxB % cols) * cellW, (idxB / cols) * cellH)
+                    val srcSize = IntSize(cellW, cellH)
+
+                    drawImage(
+                        image = sheetBitmap,
+                        srcOffset = srcA,
+                        srcSize = srcSize,
+                        dstOffset = IntOffset.Zero,
+                        dstSize = dstSize,
+                        alpha = 1f,
+                        filterQuality = FilterQuality.High
                     )
+                    if (frac > 0.01f) {
+                        drawImage(
+                            image = sheetBitmap,
+                            srcOffset = srcB,
+                            srcSize = srcSize,
+                            dstOffset = IntOffset.Zero,
+                            dstSize = dstSize,
+                            alpha = frac,
+                            filterQuality = FilterQuality.High
+                        )
+                    }
                 }
 
-                // Subtle bottom gradient vignette for crisp HUD legibility
+                // Subtle bottom vignette for crisp HUD badges
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -396,7 +426,7 @@ fun ExerciseFormAnimation(
                         )
                 )
             } else {
-                // Sculpted Shaded Human Athlete rendered over the real cardio machine photo
+                // Sculpted Shaded Human Athlete rendered over real cardio machine photo
                 Image(
                     painter = painterResource(id = exercise.photoRes),
                     contentDescription = null,
@@ -425,10 +455,10 @@ fun ExerciseFormAnimation(
                         strokeWidth = 3f
                     )
                     when (exercise.id) {
-                        "bike" -> drawSculptedCyclist(w, h, floorY, progress, accent)
-                        "rower" -> drawSculptedRower(w, h, floorY, progress, accent)
-                        "stair_climber" -> drawSculptedStairClimber(w, h, floorY, progress, accent)
-                        else -> drawSculptedEllipticalAthlete(w, h, floorY, progress, accent)
+                        "bike" -> drawSculptedCyclist(w, h, floorY, shapedProgress, accent)
+                        "rower" -> drawSculptedRower(w, h, floorY, shapedProgress, accent)
+                        "stair_climber" -> drawSculptedStairClimber(w, h, floorY, shapedProgress, accent)
+                        else -> drawSculptedEllipticalAthlete(w, h, floorY, shapedProgress, accent)
                     }
                 }
             }
@@ -460,7 +490,7 @@ fun ExerciseFormAnimation(
                     .padding(8.dp)
             ) {
                 Text(
-                    text = labels[currentFrameIdx],
+                    text = labels[currentPhaseIdx],
                     color = GtaAppBg,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Black,
@@ -472,13 +502,13 @@ fun ExerciseFormAnimation(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Interactive 4-Step Phase Scrubber (tap any step to inspect exact human form!)
+        // Interactive 4-Step Phase Scrubber (tap any step to freeze & inspect exact human form!)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             labels.forEachIndexed { idx, phaseName ->
-                val isActive = currentFrameIdx == idx
+                val isActive = currentPhaseIdx == idx
                 Surface(
                     color = if (isActive) accent.copy(alpha = 0.22f) else GtaSubCardBg,
                     shape = RoundedCornerShape(8.dp),
@@ -538,8 +568,6 @@ fun ExerciseFormAnimation(
 }
 
 // ==================== SCULPTED SHADED ANATOMICAL HUMAN RENDERER ====================
-// Used for the 4 cardio machines without photo strips yet — draws a full sculpted,
-// realistic-proportion human athlete with skin tones, athletic tank top, shorts, and sneakers.
 
 private val SkinLight = Color(0xFFE0B192)
 private val SkinMid = Color(0xFFC99372)
@@ -586,7 +614,6 @@ private fun DrawScope.drawTaperedLimb(
 
 private fun DrawScope.drawSculptedTorso(shoulder: Offset, hip: Offset, widthTop: Float, widthBottom: Float, accent: Color) {
     drawTaperedLimb(shoulder, hip, widthTop, widthBottom, ApparelBlack, rimColor = accent)
-    // Subtle athletic tank chest shading
     drawTaperedLimb(
         Offset(shoulder.x, shoulder.y + 3f),
         Offset((shoulder.x + hip.x) * 0.5f, (shoulder.y + hip.y) * 0.5f),
@@ -597,9 +624,7 @@ private fun DrawScope.drawSculptedTorso(shoulder: Offset, hip: Offset, widthTop:
 }
 
 private fun DrawScope.drawSculptedHead(neckBase: Offset, headCenter: Offset, radius: Float = 15f, facingRight: Boolean = true) {
-    // Neck
     drawTaperedLimb(neckBase, headCenter, 7f, 6.5f, SkinMid)
-    // Head skin gradient
     drawCircle(
         brush = Brush.radialGradient(
             colors = listOf(SkinLight, SkinMid, SkinShadow),
@@ -609,7 +634,6 @@ private fun DrawScope.drawSculptedHead(neckBase: Offset, headCenter: Offset, rad
         radius = radius,
         center = headCenter
     )
-    // Short athletic hair cap
     val hairDir = if (facingRight) -1f else 1f
     drawArc(
         color = HairDark,
@@ -619,13 +643,11 @@ private fun DrawScope.drawSculptedHead(neckBase: Offset, headCenter: Offset, rad
         topLeft = Offset(headCenter.x - radius - 1f, headCenter.y - radius - 2f),
         size = Size((radius + 1f) * 2f, (radius + 1f) * 1.85f)
     )
-    // Subtle jawline / nose silhouette cue
     drawCircle(
         color = SkinLight,
         radius = 3.2f,
         center = Offset(headCenter.x + (if (facingRight) radius * 0.85f else -radius * 0.85f), headCenter.y + 1f)
     )
-    // Back-of-head dark hairline
     drawCircle(HairDark, radius = 4f, center = Offset(headCenter.x + hairDir * radius * 0.65f, headCenter.y - 2f))
 }
 
@@ -649,7 +671,6 @@ private fun DrawScope.drawSculptedCyclist(w: Float, h: Float, floorY: Float, p: 
     val seat = Offset(cx - 46f, h * 0.50f)
     val bars = Offset(cx + 62f, h * 0.34f)
 
-    // Matte spin bike silhouette
     drawLine(Color(0xFF2B313C), Offset(cx - 72f, floorY - 5f), Offset(cx + 96f, floorY - 5f), strokeWidth = 8f, cap = StrokeCap.Round)
     drawLine(Color(0xFF2B313C), crankCenter, seat, strokeWidth = 8f)
     drawLine(Color(0xFF2B313C), crankCenter, bars, strokeWidth = 8f)
@@ -676,18 +697,15 @@ private fun DrawScope.drawSculptedCyclist(w: Float, h: Float, floorY: Float, p: 
     val kneeFront = Offset((hip.x + pedalFront.x) * 0.5f + 22f, (hip.y + pedalFront.y) * 0.5f - 14f)
     val elbow = Offset((shoulder.x + bars.x) * 0.5f - 4f, (shoulder.y + bars.y) * 0.5f + 12f)
 
-    // Back leg (shaded)
     drawTaperedLimb(hip, kneeBack, 13f, 9f, Color(0xFF15181E))
     drawTaperedLimb(kneeBack, pedalBack, 8.5f, 6f, SkinShadow)
     drawSneaker(pedalBack, true, accent.copy(alpha = 0.5f))
 
-    // Torso, head, front arm
     drawSculptedTorso(shoulder, hip, 18f, 14f, accent)
     drawSculptedHead(shoulder, head, 14f, facingRight = true)
     drawTaperedLimb(shoulder, elbow, 10f, 7.5f, SkinMid, accent)
     drawTaperedLimb(elbow, bars, 7.5f, 5.5f, SkinLight)
 
-    // Front leg (shorts + quad + calf + sneaker)
     val shortEnd = Offset(hip.x + (kneeFront.x - hip.x) * 0.58f, hip.y + (kneeFront.y - hip.y) * 0.58f)
     drawTaperedLimb(hip, shortEnd, 15f, 12f, ApparelBlack, accent)
     drawTaperedLimb(shortEnd, kneeFront, 11f, 9f, SkinLight, accent)
@@ -699,7 +717,6 @@ private fun DrawScope.drawSculptedRower(w: Float, h: Float, floorY: Float, p: Fl
     val drive = if (p < 0.45f) (p / 0.45f) else (1f - (p - 0.45f) / 0.55f)
     val railY = floorY - 16f
 
-    // Monorail & flywheel
     drawLine(Color(0xFF2E3440), Offset(w * 0.12f, railY), Offset(w * 0.84f, railY), strokeWidth = 8f, cap = StrokeCap.Round)
     val flyCenter = Offset(w * 0.82f, railY - 24f)
     drawCircle(ApparelBlack, radius = 28f, center = flyCenter)
@@ -715,11 +732,9 @@ private fun DrawScope.drawSculptedRower(w: Float, h: Float, floorY: Float, p: Fl
     val hand = Offset(w * (0.64f - drive * 0.30f), shoulder.y + 18f)
     val elbow = Offset((shoulder.x + hand.x) * 0.5f - drive * 16f, (shoulder.y + hand.y) * 0.5f + 10f)
 
-    // Chain cable
     drawLine(GtaTextSecondary, flyCenter, hand, strokeWidth = 2.5f)
     drawRoundRect(ApparelHighlight, Offset(seatX - 15f, railY - 10f), Size(30f, 10f), CornerRadius(5f, 5f))
 
-    // Sculpted athlete
     val shortEnd = Offset(hip.x + (knee.x - hip.x) * 0.58f, hip.y + (knee.y - hip.y) * 0.58f)
     drawTaperedLimb(hip, shortEnd, 15f, 12f, ApparelBlack, accent)
     drawTaperedLimb(shortEnd, knee, 11f, 8.5f, SkinLight)
@@ -733,7 +748,6 @@ private fun DrawScope.drawSculptedRower(w: Float, h: Float, floorY: Float, p: Fl
 }
 
 private fun DrawScope.drawSculptedStairClimber(w: Float, h: Float, floorY: Float, p: Float, accent: Color) {
-    // Moving stair steps
     val baseStartX = w * 0.26f
     for (i in 0..3) {
         val shift = p % 1f
@@ -761,23 +775,19 @@ private fun DrawScope.drawSculptedStairClimber(w: Float, h: Float, floorY: Float
     val railHand = Offset(cx + 42f, h * 0.36f)
     val elbow = Offset(cx + 18f, h * 0.39f + bob)
 
-    // Back leg
     drawTaperedLimb(hip, rKnee, 13f, 9f, Color(0xFF15181E))
     drawTaperedLimb(rKnee, rFoot, 8.5f, 6f, SkinShadow)
     drawSneaker(rFoot, true, accent.copy(alpha = 0.5f))
 
-    // Torso & head
     drawSculptedTorso(shoulder, hip, 17f, 13f, accent)
     drawSculptedHead(shoulder, head, 13f, facingRight = true)
 
-    // Front leg
     val shortEnd = Offset(hip.x + (lKnee.x - hip.x) * 0.56f, hip.y + (lKnee.y - hip.y) * 0.56f)
     drawTaperedLimb(hip, shortEnd, 14.5f, 11.5f, ApparelBlack, accent)
     drawTaperedLimb(shortEnd, lKnee, 10.5f, 8.5f, SkinLight, accent)
     drawTaperedLimb(lKnee, lFoot, 8.5f, 6f, SkinMid)
     drawSneaker(lFoot, true, accent)
 
-    // Front arm resting lightly on rail
     drawTaperedLimb(shoulder, elbow, 9.5f, 7f, SkinLight)
     drawTaperedLimb(elbow, railHand, 7f, 5.5f, SkinMid)
 }
@@ -806,23 +816,19 @@ private fun DrawScope.drawSculptedEllipticalAthlete(w: Float, h: Float, floorY: 
     val elbow = Offset((shoulder.x + handleTop.x) * 0.5f - 6f, (shoulder.y + handleTop.y) * 0.5f + 16f)
     drawLine(Color(0xFF343B46), handleTop, Offset(cx + 54f, floorY - 8f), strokeWidth = 6f, cap = StrokeCap.Round)
 
-    // Back leg
     drawTaperedLimb(hip, k2, 13f, 9f, Color(0xFF15181E))
     drawTaperedLimb(k2, f2, 8.5f, 6f, SkinShadow)
     drawSneaker(f2, true, accent.copy(alpha = 0.5f))
 
-    // Torso & head
     drawSculptedTorso(shoulder, hip, 17f, 13.5f, accent)
     drawSculptedHead(shoulder, head, 13.5f, facingRight = true)
 
-    // Front leg
     val shortEnd = Offset(hip.x + (k1.x - hip.x) * 0.56f, hip.y + (k1.y - hip.y) * 0.56f)
     drawTaperedLimb(hip, shortEnd, 14.5f, 11.5f, ApparelBlack, accent)
     drawTaperedLimb(shortEnd, k1, 10.5f, 8.5f, SkinLight, accent)
     drawTaperedLimb(k1, f1, 8.5f, 6f, SkinMid)
     drawSneaker(f1, true, accent)
 
-    // Front arm pushing handle
     drawTaperedLimb(shoulder, elbow, 9.5f, 7f, SkinLight, accent)
     drawTaperedLimb(elbow, handleTop, 7f, 5.5f, SkinMid)
 }

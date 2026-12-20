@@ -77,12 +77,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Quads", "Calves", "Heart"),
             requiredEquipment = "Treadmill",
             photoRes = R.drawable.photo_treadmill,
-            formFrames = listOf(
-                R.drawable.anim_treadmill_1,
-                R.drawable.anim_treadmill_2,
-                R.drawable.anim_treadmill_3,
-                R.drawable.anim_treadmill_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_treadmill,
             phaseLabels = listOf("R STRIKE", "MID-FLIGHT", "L STRIKE", "TOE-OFF"),
             baseMet = 8.5,
             meterGain = 0.42f,
@@ -189,12 +184,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Shoulders", "Core", "Cardio"),
             requiredEquipment = "Punching Bag",
             photoRes = R.drawable.photo_punching_bag,
-            formFrames = listOf(
-                R.drawable.anim_punching_bag_1,
-                R.drawable.anim_punching_bag_2,
-                R.drawable.anim_punching_bag_3,
-                R.drawable.anim_punching_bag_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_punching_bag,
             phaseLabels = listOf("HIGH GUARD", "SNAP JAB", "POWER CROSS", "RESET"),
             baseMet = 9.4,
             meterGain = 0.50f,
@@ -218,12 +208,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Pecs", "Front Delts", "Triceps"),
             requiredEquipment = "Barbell & Rack",
             photoRes = R.drawable.photo_bench_press,
-            formFrames = listOf(
-                R.drawable.anim_bench_press_1,
-                R.drawable.anim_bench_press_2,
-                R.drawable.anim_bench_press_3,
-                R.drawable.anim_bench_press_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_bench_press,
             phaseLabels = listOf("LOCKOUT", "LOWER", "CHEST TOUCH", "PRESS UP"),
             baseMet = 5.5,
             meterGain = 0.38f,
@@ -246,12 +231,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Quads", "Glutes", "Core"),
             requiredEquipment = "Barbell & Rack",
             photoRes = R.drawable.photo_squats,
-            formFrames = listOf(
-                R.drawable.anim_squats_1,
-                R.drawable.anim_squats_2,
-                R.drawable.anim_squats_3,
-                R.drawable.anim_squats_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_squats,
             phaseLabels = listOf("BRACE TOP", "DESCENT", "PARALLEL", "DRIVE UP"),
             baseMet = 6.5,
             meterGain = 0.44f,
@@ -274,12 +254,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Hamstrings", "Glutes", "Lower Back"),
             requiredEquipment = "Barbell & Rack",
             photoRes = R.drawable.photo_deadlifts,
-            formFrames = listOf(
-                R.drawable.anim_deadlifts_1,
-                R.drawable.anim_deadlifts_2,
-                R.drawable.anim_deadlifts_3,
-                R.drawable.anim_deadlifts_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_deadlifts,
             phaseLabels = listOf("SETUP", "LEG DRIVE", "LOCKOUT", "HINGE DOWN"),
             baseMet = 6.8,
             meterGain = 0.46f,
@@ -302,12 +277,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Biceps", "Brachialis", "Forearms"),
             requiredEquipment = "Dumbbells",
             photoRes = R.drawable.photo_bicep_curls,
-            formFrames = listOf(
-                R.drawable.anim_bicep_curls_1,
-                R.drawable.anim_bicep_curls_2,
-                R.drawable.anim_bicep_curls_3,
-                R.drawable.anim_bicep_curls_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_bicep_curls,
             phaseLabels = listOf("EXTENDED", "MID CURL", "PEAK FLEX", "LOWER"),
             baseMet = 4.5,
             meterGain = 0.34f,
@@ -330,12 +300,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Mid Pecs", "Triceps", "Front Delts"),
             requiredEquipment = "Chest Press Machine",
             photoRes = R.drawable.photo_chest_press,
-            formFrames = listOf(
-                R.drawable.anim_chest_press_1,
-                R.drawable.anim_chest_press_2,
-                R.drawable.anim_chest_press_3,
-                R.drawable.anim_chest_press_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_chest_press,
             phaseLabels = listOf("START", "PRESS OUT", "PEAK LOCK", "RETURN"),
             baseMet = 4.8,
             meterGain = 0.36f,
@@ -358,12 +323,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Lats", "Rhomboids", "Biceps"),
             requiredEquipment = "Lat Pulldown Machine",
             photoRes = R.drawable.photo_lat_pulldown,
-            formFrames = listOf(
-                R.drawable.anim_lat_pulldown_1,
-                R.drawable.anim_lat_pulldown_2,
-                R.drawable.anim_lat_pulldown_3,
-                R.drawable.anim_lat_pulldown_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_lat_pulldown,
             phaseLabels = listOf("FULL STRETCH", "PULL DOWN", "SQUEEZE", "RETURN"),
             baseMet = 5.0,
             meterGain = 0.38f,
@@ -386,12 +346,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Triceps"),
             requiredEquipment = "Cable Machine",
             photoRes = R.drawable.photo_cable_tricep,
-            formFrames = listOf(
-                R.drawable.anim_cable_tricep_1,
-                R.drawable.anim_cable_tricep_2,
-                R.drawable.anim_cable_tricep_3,
-                R.drawable.anim_cable_tricep_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_cable_tricep,
             phaseLabels = listOf("90° SETUP", "EXTEND", "FLARE LOCK", "RETURN"),
             baseMet = 4.2,
             meterGain = 0.34f,
@@ -414,12 +369,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Quads", "Glutes", "Hamstrings"),
             requiredEquipment = "Leg Press Machine",
             photoRes = R.drawable.photo_leg_press,
-            formFrames = listOf(
-                R.drawable.anim_leg_press_1,
-                R.drawable.anim_leg_press_2,
-                R.drawable.anim_leg_press_3,
-                R.drawable.anim_leg_press_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_leg_press,
             phaseLabels = listOf("EXTENDED", "LOWERING", "90° DEPTH", "PRESS UP"),
             baseMet = 6.0,
             meterGain = 0.42f,
@@ -442,12 +392,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Front Delts", "Side Delts", "Triceps"),
             requiredEquipment = "Dumbbells",
             photoRes = R.drawable.photo_shoulder_press,
-            formFrames = listOf(
-                R.drawable.anim_shoulder_press_1,
-                R.drawable.anim_shoulder_press_2,
-                R.drawable.anim_shoulder_press_3,
-                R.drawable.anim_shoulder_press_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_shoulder_press,
             phaseLabels = listOf("EAR LEVEL", "PRESS UP", "OVERHEAD", "LOWER"),
             baseMet = 5.0,
             meterGain = 0.36f,
@@ -470,12 +415,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Lats", "Chest", "Triceps"),
             requiredEquipment = "Pull-Up Bar & Dip Station",
             photoRes = R.drawable.photo_pullups_dips,
-            formFrames = listOf(
-                R.drawable.anim_pullups_dips_1,
-                R.drawable.anim_pullups_dips_2,
-                R.drawable.anim_pullups_dips_3,
-                R.drawable.anim_pullups_dips_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_pullups_dips,
             phaseLabels = listOf("DEAD HANG", "PULL UP", "CHIN OVER", "LOWER"),
             baseMet = 6.2,
             meterGain = 0.42f,
@@ -498,12 +438,7 @@ object FitnessCatalog {
             primaryMuscles = listOf("Pecs", "Triceps", "Core"),
             requiredEquipment = "Bodyweight / Mat",
             photoRes = R.drawable.photo_pushups,
-            formFrames = listOf(
-                R.drawable.anim_pushups_1,
-                R.drawable.anim_pushups_2,
-                R.drawable.anim_pushups_3,
-                R.drawable.anim_pushups_4
-            ),
+            formSpriteSheetRes = R.drawable.anim_sheet_pushups,
             phaseLabels = listOf("HIGH PLANK", "LOWERING", "CHEST LOW", "PRESS UP"),
             baseMet = 4.5,
             meterGain = 0.34f,
